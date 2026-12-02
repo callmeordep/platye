@@ -3,10 +3,12 @@
 int main(void)
 {
     struct Config ajustes;
+    struct Jogador jogador;
+    struct Tempo tempo;
     FILE *save, *config;
     EstadoJogo estado, estado_anterior;
     estado_anterior = 0;
-    estado = ESTADO_CONFIG;
+    estado = ESTADO_JOGANDO;
     save = fopen("config/saves.txt", "a+");
     if (save == NULL)
         return 1;
@@ -16,7 +18,6 @@ int main(void)
     InitWindow((TELA_LARGURA * TELA_ESCALA), (TELA_ALTURA * TELA_ESCALA), "platye desenvolvimento");
     SetTargetFPS(FPSTARGET);
     aplicarConfig(&ajustes, config, save);
-
     while (!WindowShouldClose())
     {
         if (estado != estado_anterior)
@@ -28,6 +29,11 @@ int main(void)
             case ESTADO_MENU:
                 break;
             case ESTADO_JOGANDO:
+                jogador.personagem.obj.x = TELA_LARGURA / 2;
+                jogador.personagem.obj.y = TELA_ALTURA - JOGADOR_ALTURA;
+                jogador.personagem.obj.vx = 100;
+                jogador.personagem.obj.vy = 100;
+                jogador.personagem.obj.chao = true;
                 break;
             case ESTADO_DERROTA:
                 break;
@@ -36,6 +42,22 @@ int main(void)
             }
             estado_anterior = estado;
         }
+        //------ CAMPO PARA ATUALIZAR VARIAVEIS E LÓGICA DO JOGO --------//
+        tempo.delta = GetFrameTime();
+        switch (estado)
+        {
+        case ESTADO_MENU:
+            break;
+        case ESTADO_JOGANDO:
+            atualizaJogador(&jogador, &tempo);
+            break;
+        case ESTADO_DERROTA:
+            break;
+        default:
+            break;
+        }
+        //----------------------------------------------------------------*
+        //------------CAMPOS PARA DESENHAR NA TELA-----------------------//
         BeginDrawing();
         BeginMode2D(ajustes.camera);
         ClearBackground(RAYWHITE);
@@ -48,7 +70,7 @@ int main(void)
         case ESTADO_MENU:
             break;
         case ESTADO_JOGANDO:
-            DrawRectangle(TELA_LARGURA / 2, TELA_ALTURA / 2, JOGADOR_LARGURA, JOGADOR_ALTURA, BLUE);
+            desenhaJogador(jogador);
             break;
         case ESTADO_DERROTA:
             break;
@@ -57,6 +79,7 @@ int main(void)
         }
         EndMode2D();
         EndDrawing();
+        //-----------------------------------------------------------------*
     }
     CloseWindow();
     fclose(save);

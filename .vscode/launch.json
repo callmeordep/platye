@@ -5,8 +5,8 @@
       "name": "Debug",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${fileDirname}/${fileBasenameNoExtension}.exe",
-      "cwd": "${fileDirname}",
+      "program": "${workspaceFolder}/platye.exe",
+      "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe",
       "preLaunchTask": "build raylib"

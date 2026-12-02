@@ -37,7 +37,7 @@ struct Menu
 };
 struct Jogador
 {
-    struct Personagem;
+    struct Personagem personagem;
     char nome[21];
 };
 struct Config
@@ -45,7 +45,12 @@ struct Config
     Camera2D camera;
     float volume;
 };
-
+struct Tempo
+{
+    float delta;
+    float tempo_total;
+};
 void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
-
+void desenhaJogador(struct Jogador jogador);
+void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo);
 #endif

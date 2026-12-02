@@ -6,8 +6,12 @@
       "type": "shell",
       "command": "C:/raylib/w64devkit/bin/gcc.exe",
       "args": [
-        "-g", "${file}",
-        "-o", "${fileDirname}/${fileBasenameNoExtension}.exe",
+        "-g",
+        "${workspaceFolder}/main.c",
+        "${workspaceFolder}/config.c",
+        "${workspaceFolder}/render.c",
+        "${workspaceFolder}/jogador.c",
+        "-o", "${workspaceFolder}/platye.exe",
         "-I", "C:/raylib/raylib/src",
         "-L", "C:/raylib/raylib/src",
         "-lraylib", "-lopengl32", "-lgdi32", "-lwinmm"

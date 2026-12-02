@@ -1,5 +1,5 @@
 {
     "workbench.colorTheme": "Dracula Theme",
-    "chat.disableAIFeatures": false,
+    "chat.disableAIFeatures": true,
     "security.workspace.trust.untrustedFiles": "open"
 }
