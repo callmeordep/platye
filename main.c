@@ -32,7 +32,7 @@ int main(void)
                 jogador.personagem.obj.x = TELA_LARGURA / 2;
                 jogador.personagem.obj.y = TELA_ALTURA - JOGADOR_ALTURA;
                 jogador.personagem.obj.vx = 100;
-                jogador.personagem.obj.vy = 100;
+                jogador.personagem.obj.vy = 0;
                 jogador.personagem.obj.chao = true;
                 break;
             case ESTADO_DERROTA:
