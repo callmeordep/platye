@@ -15,11 +15,17 @@ int main(void)
     config = fopen("config/config.txt", "a+");
     if (config == NULL)
         return 1;
+    SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow((TELA_LARGURA * TELA_ESCALA), (TELA_ALTURA * TELA_ESCALA), "platye desenvolvimento");
-    SetTargetFPS(FPSTARGET);
+    RenderTexture2D alvo = LoadRenderTexture(TELA_LARGURA, TELA_ALTURA);
+    SetTextureFilter(alvo.texture, TEXTURE_FILTER_POINT);
+    SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
+    Rectangle origem = {0, 0, TELA_LARGURA, -TELA_ALTURA};
+    Rectangle destino = {0, 0, TELA_LARGURA * TELA_ESCALA, TELA_ALTURA * TELA_ESCALA};
     aplicarConfig(&ajustes, config, save);
     while (!WindowShouldClose())
     {
+
         if (estado != estado_anterior)
         {
             switch (estado)
@@ -58,7 +64,7 @@ int main(void)
         }
         //----------------------------------------------------------------*
         //------------CAMPOS PARA DESENHAR NA TELA-----------------------//
-        BeginDrawing();
+        BeginTextureMode(alvo);
         BeginMode2D(ajustes.camera);
         ClearBackground(RAYWHITE);
         switch (estado)
@@ -78,9 +84,14 @@ int main(void)
             break;
         }
         EndMode2D();
+        EndTextureMode();
+        BeginDrawing();
+        ClearBackground(BLACK);
+        DrawTexturePro(alvo.texture, origem, destino, (Vector2){0, 0}, 0, WHITE);
         EndDrawing();
         //-----------------------------------------------------------------*
     }
+    UnloadRenderTexture(alvo);
     CloseWindow();
     fclose(save);
     fclose(config);

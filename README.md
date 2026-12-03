@@ -15,8 +15,8 @@ Em desenvolvimento. O jogo ainda não está jogável.
 ## Funcionalidades
 
 ### Movimento
-- [ ] Gravidade e pulo
-- [ ] Pulo variável (segurar o botão pula mais alto)
+- [x] Gravidade e pulo
+- [x] Pulo variável (segurar o botão pula mais alto)
 
 ### Fases
 - [ ] Fases montadas por blocos, com colisão

@@ -2,7 +2,7 @@
 
 void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save)
 {
-    ajustes->camera.zoom = TELA_ESCALA;
+    ajustes->camera.zoom = 1;
     ajustes->camera.offset.x = 0;
     ajustes->camera.offset.y = 0;
     ajustes->camera.rotation = 0;

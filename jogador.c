@@ -24,6 +24,8 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo)
     if (!jogador->personagem.obj.chao)
     {
         jogador->personagem.obj.vy += GRAVIDADE * tempo->delta;
+        if (jogador->personagem.obj.vy > QUEDA_VELOCIDADE_MAX)
+            jogador->personagem.obj.vy = QUEDA_VELOCIDADE_MAX;
         jogador->personagem.obj.y += jogador->personagem.obj.vy * tempo->delta;
     }
     if (jogador->personagem.obj.x < 0)
