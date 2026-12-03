@@ -56,11 +56,10 @@ struct Tempo
 };
 void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
 void desenhaJogador(struct Jogador jogador);
-void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo);
+void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase fase);
 void verificarJanela(Rectangle *destino);
 int abrirMapa(int level, char mapa[][COLUNAS_BUFFER]);
 void lerMapa(char mapa[][COLUNAS_BUFFER]);
-bool verificaColisaoMapa(struct Jogador *jogador, struct Fase fase);
-
+bool verificaColisaoMapa(float posX, float posY, struct Fase fase);
 
 #endif

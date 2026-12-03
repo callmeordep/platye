@@ -29,16 +29,13 @@ int abrirMapa(int level, char mapa[][COLUNAS_BUFFER])
     fclose(arq);
     return 1;
 }
-bool verificaColisaoMapa(struct Jogador *jogador, struct Fase fase)
+bool verificaColisaoMapa(float posX, float posY, struct Fase fase)
 {
     int coluna, linha;
-    Vector2 pos;
-    pos.x = jogador->personagem.obj.x;
-    pos.y = jogador->personagem.obj.y;
-    if (pos.x < 0 || pos.x >= COLUNAS * TAMANHO_BLOCO || pos.y < 0 || pos.y >= LINHAS * TAMANHO_BLOCO)
+    if (posX < 0 || posX >= COLUNAS * TAMANHO_BLOCO || posY < 0 || posY >= LINHAS * TAMANHO_BLOCO)
         return true;
-    coluna = pos.x / TAMANHO_BLOCO;
-    linha = pos.y / TAMANHO_BLOCO;
+    coluna = posX / TAMANHO_BLOCO;
+    linha = posY / TAMANHO_BLOCO;
     if (fase.mapa[linha][coluna] == '#')
         return true;
     else

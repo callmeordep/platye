@@ -1,8 +1,10 @@
 #include "platye.h"
 
-void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo)
+void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase fase)
 {
     float dx = 0;
+    float x_anterior = jogador->personagem.obj.x;
+    float y_anterior = jogador->personagem.obj.y;
     if (IsKeyDown(KEY_A))
         dx -= 1;
     if (IsKeyDown(KEY_D))
@@ -11,6 +13,17 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo)
         jogador->personagem.obj.x += dx * (jogador->personagem.obj.vx + JOGADOR_BOOST) * tempo->delta;
     else
         jogador->personagem.obj.x += dx * jogador->personagem.obj.vx * tempo->delta;
+    float x = jogador->personagem.obj.x;
+    float y = jogador->personagem.obj.y;
+    if ((verificaColisaoMapa(x, y, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y, fase)))
+    {
+        jogador->personagem.obj.x = x_anterior;
+    }
+    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
+    {
+        jogador->personagem.obj.x = x_anterior;
+    }
+
     if (IsKeyPressed(KEY_SPACE) && jogador->personagem.obj.chao)
     {
         jogador->personagem.obj.vy = PULO_VELOCIDADE;
@@ -21,21 +34,22 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo)
         if (jogador->personagem.obj.vy < PULO_VELOCIDADE_MIN)
             jogador->personagem.obj.vy = PULO_VELOCIDADE_MIN;
     }
-    if (!jogador->personagem.obj.chao)
+    jogador->personagem.obj.vy += GRAVIDADE * tempo->delta;
+    if (jogador->personagem.obj.vy > QUEDA_VELOCIDADE_MAX)
+        jogador->personagem.obj.vy = QUEDA_VELOCIDADE_MAX;
+    jogador->personagem.obj.y += jogador->personagem.obj.vy * tempo->delta;
+    x = jogador->personagem.obj.x;
+    y = jogador->personagem.obj.y;
+    if ((verificaColisaoMapa(x, y, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y, fase)))
     {
-        jogador->personagem.obj.vy += GRAVIDADE * tempo->delta;
-        if (jogador->personagem.obj.vy > QUEDA_VELOCIDADE_MAX)
-            jogador->personagem.obj.vy = QUEDA_VELOCIDADE_MAX;
-        jogador->personagem.obj.y += jogador->personagem.obj.vy * tempo->delta;
-    }
-    if (jogador->personagem.obj.x < 0)
-        jogador->personagem.obj.x = 0;
-    if (jogador->personagem.obj.x > TELA_LARGURA - JOGADOR_LARGURA)
-        jogador->personagem.obj.x = TELA_LARGURA - JOGADOR_LARGURA;
-    if (jogador->personagem.obj.y > TELA_ALTURA - JOGADOR_ALTURA)
-    {
-        jogador->personagem.obj.y = TELA_ALTURA - JOGADOR_ALTURA;
         jogador->personagem.obj.vy = 0;
+        jogador->personagem.obj.y = y_anterior;
+        jogador->personagem.obj.chao = true;
+    }
+    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
+    {
+        jogador->personagem.obj.vy = 0;
+        jogador->personagem.obj.y = y_anterior;
         jogador->personagem.obj.chao = true;
     }
 }
