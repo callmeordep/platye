@@ -60,4 +60,7 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo);
 void verificarJanela(Rectangle *destino);
 int abrirMapa(int level, char mapa[][COLUNAS_BUFFER]);
 void lerMapa(char mapa[][COLUNAS_BUFFER]);
+bool verificaColisaoMapa(struct Jogador *jogador, struct Fase fase);
+
+
 #endif

@@ -11,6 +11,7 @@
         "${workspaceFolder}/config.c",
         "${workspaceFolder}/render.c",
         "${workspaceFolder}/jogador.c",
+        "${workspaceFolder}/fase.c",
         "-o", "${workspaceFolder}/platye.exe",
         "-I", "C:/raylib/raylib/src",
         "-L", "C:/raylib/raylib/src",
