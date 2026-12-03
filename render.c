@@ -1,5 +1,24 @@
 #include "platye.h"
 
+void lerMapa(char mapa[][COLUNAS])
+{
+    int i, j;
+    Vector2 coord, bloco;
+    Color cor;
+    bloco.x = TAMANHO_BLOCO;
+    bloco.y = TAMANHO_BLOCO;
+    coord.x = j * TAMANHO_BLOCO;
+    coord.y = i * TAMANHO_BLOCO;
+    for (i = 0; i < LINHAS; i++)
+    {
+        if (mapa[i] == '#')
+            cor = GREEN;
+        else
+            cor = PURPLE;
+        //   DrawRectangleV(coord, bloco, cor);
+        printf("%s\n", mapa[i]);
+    }
+};
 void desenhaJogador(struct Jogador jogador)
 {
     Vector2 posJogador, hitbox;

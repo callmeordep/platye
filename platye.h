@@ -14,7 +14,11 @@ typedef enum
     ESTADO_JOGANDO,
     ESTADO_DERROTA
 } EstadoJogo;
-
+struct Fase
+{
+    char mapa[LINHAS][COLUNAS];
+    int level;
+};
 struct Objeto
 {
     float x, y;
@@ -54,5 +58,7 @@ void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
 void desenhaJogador(struct Jogador jogador);
 void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo);
 void verificarJanela(Rectangle *destino);
+void lerMapa(char mapa[][COLUNAS]);
+int abrirMapa(int level, char mapa[][COLUNAS]);
 
 #endif

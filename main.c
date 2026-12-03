@@ -5,10 +5,12 @@ int main(void)
     struct Config ajustes;
     struct Jogador jogador;
     struct Tempo tempo;
+    struct Fase fase;
     FILE *save, *config;
     EstadoJogo estado, estado_anterior;
     estado_anterior = 0;
     estado = ESTADO_JOGANDO;
+    fase.level = 1;
     save = fopen("config/saves.txt", "a+");
     if (save == NULL)
         return 1;
@@ -37,6 +39,8 @@ int main(void)
             case ESTADO_MENU:
                 break;
             case ESTADO_JOGANDO:
+                abrirMapa(fase.level, fase.mapa);
+                lerMapa(fase.mapa);
                 jogador.personagem.obj.x = TELA_LARGURA / 2;
                 jogador.personagem.obj.y = TELA_ALTURA - JOGADOR_ALTURA;
                 jogador.personagem.obj.vx = 100;
