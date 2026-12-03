@@ -1,14 +1,15 @@
 {
   "configurations": [
     {
-      "name": "Win32",
+      "name": "Linux",
       "includePath": [
         "${workspaceFolder}/**",
-        "C:/raylib/raylib/src"
+        "/usr/local/include",
+        "/usr/include"
       ],
-      "compilerPath": "C:/raylib/w64devkit/bin/gcc.exe",
+      "compilerPath": "/usr/bin/gcc",
       "cStandard": "c11",
-      "intelliSenseMode": "windows-gcc-x64"
+      "intelliSenseMode": "linux-gcc-x64"
     }
   ],
   "version": 4

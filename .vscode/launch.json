@@ -5,10 +5,10 @@
       "name": "Debug",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/platye.exe",
+      "program": "${workspaceFolder}/platye",
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe",
+      "miDebuggerPath": "/usr/bin/gdb",
       "preLaunchTask": "build raylib"
     }
   ]

@@ -4,17 +4,17 @@
     {
       "label": "build raylib",
       "type": "shell",
-      "command": "C:/raylib/w64devkit/bin/gcc.exe",
+      "command": "/usr/bin/gcc",
       "args": [
         "-g",
         "${workspaceFolder}/main.c",
         "${workspaceFolder}/config.c",
         "${workspaceFolder}/render.c",
         "${workspaceFolder}/jogador.c",
-        "-o", "${workspaceFolder}/platye.exe",
-        "-I", "C:/raylib/raylib/src",
-        "-L", "C:/raylib/raylib/src",
-        "-lraylib", "-lopengl32", "-lgdi32", "-lwinmm"
+        "-o", "${workspaceFolder}/platye",
+        "-I", "/usr/local/include",
+        "-L", "/usr/local/lib",
+        "-lraylib", "-lGL", "-lm", "-lpthread", "-ldl", "-lrt", "-lX11"
       ],
       "group": { "kind": "build", "isDefault": true }
     }
