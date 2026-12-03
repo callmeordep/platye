@@ -9,10 +9,9 @@ void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save)
     ajustes->camera.target.x = 0;
     ajustes->camera.target.y = 0;
 }
-int abrirMapa(int level, char mapa[][COLUNAS])
+int abrirMapa(int level, char mapa[][COLUNAS_BUFFER])
 {
     int i;
-    char matriz[LINHAS][COLUNAS + 3];
     FILE *arq;
     switch (level)
     {
@@ -21,7 +20,7 @@ int abrirMapa(int level, char mapa[][COLUNAS])
         if (arq == NULL)
         {
             perror("Erro ao abrir o arquivo");
-            return 1;
+            return 0;
         }
     default:
         break;
@@ -32,10 +31,10 @@ int abrirMapa(int level, char mapa[][COLUNAS])
         {
             printf("Erro: o arquivo tem menos de %d linhas.\n", LINHAS);
             fclose(arq);
+            return 0;
         }
-        // Remove o '\n' e '\r' do final da linha, se existirem
         mapa[i][strcspn(mapa[i], "\r\n")] = '\0';
     }
     fclose(arq);
-    return 0;
+    return 1;
 }

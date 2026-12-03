@@ -1,22 +1,27 @@
 #include "platye.h"
 
-void lerMapa(char mapa[][COLUNAS])
+void lerMapa(char mapa[][COLUNAS_BUFFER])
 {
     int i, j;
     Vector2 coord, bloco;
     Color cor;
     bloco.x = TAMANHO_BLOCO;
     bloco.y = TAMANHO_BLOCO;
-    coord.x = j * TAMANHO_BLOCO;
-    coord.y = i * TAMANHO_BLOCO;
     for (i = 0; i < LINHAS; i++)
     {
-        if (mapa[i] == '#')
-            cor = GREEN;
-        else
-            cor = PURPLE;
-        //   DrawRectangleV(coord, bloco, cor);
-        printf("%s\n", mapa[i]);
+        for (j = 0; j < COLUNAS_BUFFER; j++)
+        {
+            coord.x = j * TAMANHO_BLOCO;
+            coord.y = i * TAMANHO_BLOCO;
+            if (mapa[i][j] == '#')
+                cor = GREEN;
+            else if (mapa[i][j] == '.')
+                cor = PURPLE;
+            else
+                cor = BLACK;
+            DrawRectangleV(coord, bloco, cor);
+        }
+        printf("\n");
     }
 };
 void desenhaJogador(struct Jogador jogador)
@@ -26,8 +31,7 @@ void desenhaJogador(struct Jogador jogador)
     posJogador.y = jogador.personagem.obj.y;
     hitbox.x = JOGADOR_LARGURA;
     hitbox.y = JOGADOR_ALTURA;
-    // DrawRectangleV(posJogador, hitbox, BLUE);
-    DrawCircleV(posJogador, JOGADOR_LARGURA, BLUE);
+    DrawRectangleV(posJogador, hitbox, BLUE);
 }
 void verificarJanela(Rectangle *destino)
 {

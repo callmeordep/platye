@@ -39,8 +39,8 @@ int main(void)
             case ESTADO_MENU:
                 break;
             case ESTADO_JOGANDO:
-                abrirMapa(fase.level, fase.mapa);
-                lerMapa(fase.mapa);
+                if (!abrirMapa(fase.level, fase.mapa))
+                    return 1;
                 jogador.personagem.obj.x = TELA_LARGURA / 2;
                 jogador.personagem.obj.y = TELA_ALTURA - JOGADOR_ALTURA;
                 jogador.personagem.obj.vx = 100;
@@ -81,6 +81,7 @@ int main(void)
         case ESTADO_MENU:
             break;
         case ESTADO_JOGANDO:
+            lerMapa(fase.mapa);
             desenhaJogador(jogador);
             break;
         case ESTADO_DERROTA:
