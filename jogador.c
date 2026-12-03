@@ -16,14 +16,14 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase f
     float x = jogador->personagem.obj.x;
     float y = jogador->personagem.obj.y;
     if ((verificaColisaoMapa(x, y, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y, fase)))
-    {
         jogador->personagem.obj.x = x_anterior;
-    }
     if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
-    {
         jogador->personagem.obj.x = x_anterior;
-    }
-
+    x = jogador->personagem.obj.x;
+    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA + 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA - 1, y + JOGADOR_ALTURA + 1, fase)))
+        jogador->personagem.obj.chao = true;
+    else
+        jogador->personagem.obj.chao = false;
     if (IsKeyPressed(KEY_SPACE) && jogador->personagem.obj.chao)
     {
         jogador->personagem.obj.vy = PULO_VELOCIDADE;
