@@ -5,7 +5,7 @@
 #define TELA_LARGURA 320
 #define TELA_ALTURA 180
 #define TELA_ESCALA 3
-#define FPSTARGET 60
+#define FPSTARGET 15
 #define VOLUME_MAXIMO 1.0f
 #define VOLUME_MINIMO 0
 #define JOGADOR_ALTURA 16

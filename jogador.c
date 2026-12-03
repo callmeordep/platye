@@ -1,6 +1,6 @@
 #include "platye.h"
 
-void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase fase)
+void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase *fase)
 {
     float dx = 0;
     float x_anterior = jogador->personagem.obj.x;
@@ -15,12 +15,12 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase f
         jogador->personagem.obj.x += dx * jogador->personagem.obj.vx * tempo->delta;
     float x = jogador->personagem.obj.x;
     float y = jogador->personagem.obj.y;
-    if ((verificaColisaoMapa(x, y, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y, fase)))
+    if ((verificaLimite(x, y, fase)) || (verificaLimite(x + JOGADOR_LARGURA, y, fase)))
         jogador->personagem.obj.x = x_anterior;
-    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
+    if ((verificaLimite(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaLimite(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
         jogador->personagem.obj.x = x_anterior;
     x = jogador->personagem.obj.x;
-    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA + 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA - 1, y + JOGADOR_ALTURA + 1, fase)))
+    if ((verificaLimite(x, y + JOGADOR_ALTURA + 1, fase)) || (verificaLimite(x + JOGADOR_LARGURA - 1, y + JOGADOR_ALTURA + 1, fase)))
         jogador->personagem.obj.chao = true;
     else
         jogador->personagem.obj.chao = false;
@@ -40,16 +40,20 @@ void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase f
     jogador->personagem.obj.y += jogador->personagem.obj.vy * tempo->delta;
     x = jogador->personagem.obj.x;
     y = jogador->personagem.obj.y;
-    if ((verificaColisaoMapa(x, y, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y, fase)))
+    if ((verificaLimite(x, y, fase)) || (verificaLimite(x + JOGADOR_LARGURA, y, fase)))
     {
         jogador->personagem.obj.vy = 0;
         jogador->personagem.obj.y = y_anterior;
         jogador->personagem.obj.chao = true;
     }
-    if ((verificaColisaoMapa(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaColisaoMapa(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
+    if ((verificaLimite(x, y + JOGADOR_ALTURA - 1, fase)) || (verificaLimite(x + JOGADOR_LARGURA, y + JOGADOR_ALTURA - 1, fase)))
     {
         jogador->personagem.obj.vy = 0;
         jogador->personagem.obj.y = y_anterior;
         jogador->personagem.obj.chao = true;
     }
+    if ((verificaMorreu(jogador->personagem.obj.y)))
+        abrirMapa(fase, jogador);
+
+    verificaPonto(jogador->personagem.obj.x + JOGADOR_LARGURA / 2, jogador->personagem.obj.y + JOGADOR_ALTURA / 2, fase);
 }

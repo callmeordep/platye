@@ -9,19 +9,22 @@ void lerMapa(char mapa[][COLUNAS_BUFFER])
     bloco.y = TAMANHO_BLOCO;
     for (i = 0; i < LINHAS; i++)
     {
-        for (j = 0; j < COLUNAS_BUFFER; j++)
+        for (j = 0; j < COLUNAS; j++)
         {
             coord.x = j * TAMANHO_BLOCO;
             coord.y = i * TAMANHO_BLOCO;
             if (mapa[i][j] == '#')
                 cor = GREEN;
             else if (mapa[i][j] == '.')
-                cor = PURPLE;
-            else
+                cor = BLUE;
+            else if (mapa[i][j] == 'K')
+                cor = YELLOW;
+            else if (mapa[i][j] == 'S')
+                cor = BROWN;
+            else if (mapa[i][j] != 'P')
                 cor = BLACK;
             DrawRectangleV(coord, bloco, cor);
         }
-        printf("\n");
     }
 };
 void desenhaJogador(struct Jogador jogador)
@@ -31,7 +34,7 @@ void desenhaJogador(struct Jogador jogador)
     posJogador.y = jogador.personagem.obj.y;
     hitbox.x = JOGADOR_LARGURA;
     hitbox.y = JOGADOR_ALTURA;
-    DrawRectangleV(posJogador, hitbox, BLUE);
+    DrawRectangleV(posJogador, hitbox, GRAY);
 }
 void verificarJanela(Rectangle *destino)
 {

@@ -15,8 +15,8 @@ Em desenvolvimento. O jogo ainda não está jogável.
 ## Funcionalidades
 
 ### Movimento
-- [x] Gravidade e pulo
-- [x] Pulo variável (segurar o botão pula mais alto)
+- [ ] Gravidade e pulo
+- [ ] Pulo variável (segurar o botão pula mais alto)
 
 ### Fases
 - [ ] Fases montadas por blocos, com colisão
@@ -33,7 +33,7 @@ Em desenvolvimento. O jogo ainda não está jogável.
 - [ ] Idiomas: português, inglês e espanhol
 
 ### Visual e áudio
-- [x] Resolução pixelada (320×180) ampliada para a janela, com suporte a tela cheia
+- [ ] Resolução pixelada (320×180) ampliada para a janela, com suporte a tela cheia
 - [ ] Sprites em pixel art
 - [ ] Música e efeitos sonoros
 

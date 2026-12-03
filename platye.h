@@ -18,6 +18,7 @@ struct Fase
 {
     char mapa[LINHAS][COLUNAS_BUFFER];
     int level;
+    int moedas, total_moedas;
 };
 struct Objeto
 {
@@ -56,10 +57,12 @@ struct Tempo
 };
 void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
 void desenhaJogador(struct Jogador jogador);
-void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase fase);
+void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase *fase);
 void verificarJanela(Rectangle *destino);
-int abrirMapa(int level, char mapa[][COLUNAS_BUFFER]);
+int abrirMapa(struct Fase *fase, struct Jogador *jogador);
 void lerMapa(char mapa[][COLUNAS_BUFFER]);
-bool verificaColisaoMapa(float posX, float posY, struct Fase fase);
+bool verificaLimite(float posX, float posY, struct Fase *fase);
+bool verificaPonto(float posX, float posY, struct Fase *fase);
+bool verificaMorreu(float posY);
 
 #endif

@@ -35,17 +35,12 @@ int main(void)
             switch (estado)
             {
             case ESTADO_CONFIG:
-                    break;
+                break;
             case ESTADO_MENU:
                 break;
             case ESTADO_JOGANDO:
-                if (!abrirMapa(fase.level, fase.mapa))
+                if (!abrirMapa(&fase, &jogador))
                     return 1;
-                jogador.personagem.obj.x = TELA_LARGURA / 2;
-                jogador.personagem.obj.y = 120;
-                jogador.personagem.obj.vx = 80;
-                jogador.personagem.obj.vy = 0;
-                jogador.personagem.obj.chao = false;
                 break;
             case ESTADO_DERROTA:
                 break;
@@ -60,7 +55,7 @@ int main(void)
         case ESTADO_MENU:
             break;
         case ESTADO_JOGANDO:
-            atualizaJogador(&jogador, &tempo, fase);
+            atualizaJogador(&jogador, &tempo, &fase);
             break;
         case ESTADO_DERROTA:
             break;
