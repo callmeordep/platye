@@ -25,7 +25,6 @@ int main(void)
     SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
     Rectangle origem = {0, 0, TELA_LARGURA, -TELA_ALTURA};
     Rectangle destino;
-    aplicarConfig(&ajustes, config, save);
     while (!WindowShouldClose())
     {
         tempo.delta = GetFrameTime();
@@ -70,13 +69,13 @@ int main(void)
         switch (estado)
         {
         case ESTADO_CONFIG:
-            aplicarConfig(&ajustes, config, save);
             estado = ESTADO_JOGANDO;
             break;
         case ESTADO_MENU:
             break;
         case ESTADO_JOGANDO:
             lerMapa(fase.mapa);
+            alterarCamera(&ajustes, jogador);
             desenhaJogador(jogador);
             break;
         case ESTADO_DERROTA:

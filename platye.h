@@ -55,7 +55,7 @@ struct Tempo
     float delta;
     float tempo_total;
 };
-void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
+void alterarCamera(struct Config *ajustes, struct Jogador jogador);
 void desenhaJogador(struct Jogador jogador);
 void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo, struct Fase *fase);
 void verificarJanela(Rectangle *destino);

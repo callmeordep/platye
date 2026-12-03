@@ -16,7 +16,7 @@
 #define QUEDA_VELOCIDADE_MAX 180
 #define TAMANHO_BLOCO 16
 #define LINHAS 11
-#define COLUNAS 20
-#define COLUNAS_BUFFER 23
+#define COLUNAS 60
+#define COLUNAS_BUFFER COLUNAS + 3
 
 #endif
