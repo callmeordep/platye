@@ -33,7 +33,7 @@ Em desenvolvimento. O jogo ainda não está jogável.
 - [ ] Idiomas: português, inglês e espanhol
 
 ### Visual e áudio
-- [ ] Resolução pixelada (320×180) ampliada para a janela, com suporte a tela cheia
+- [x] Resolução pixelada (320×180) ampliada para a janela, com suporte a tela cheia
 - [ ] Sprites em pixel art
 - [ ] Música e efeitos sonoros
 

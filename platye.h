@@ -53,4 +53,6 @@ struct Tempo
 void aplicarConfig(struct Config *ajustes, FILE *config, FILE *save);
 void desenhaJogador(struct Jogador jogador);
 void atualizaJogador(struct Jogador *jogador, struct Tempo *tempo);
+void verificarJanela(Rectangle *destino);
+
 #endif
